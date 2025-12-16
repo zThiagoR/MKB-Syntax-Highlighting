@@ -2,7 +2,9 @@
 
 Extensão para Visual Studio Code com suporte completo para scripts do **Macro Keybind Mod (MKB)** do Minecraft.
 
-![Demonstração](images/demo.png)
+<p align="center">
+  <img width="80%" alt="Demonstração da extensão GetSetForge gerando getters e setters" src="https://i.imgur.com/3nMN5nQ.png">
+</p>
 
 ## Funcionalidades
 
