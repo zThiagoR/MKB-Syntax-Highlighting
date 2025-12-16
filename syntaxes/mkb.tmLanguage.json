@@ -1,0 +1,405 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MKB",
+  "scopeName": "source.mkb",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#script-delimiters"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#control-flow"
+    },
+    {
+      "include": "#actions"
+    },
+    {
+      "include": "#iterators"
+    },
+    {
+      "include": "#keybinds"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#parameters"
+    },
+    {
+      "include": "#variables-builtin"
+    },
+    {
+      "include": "#variables-user"
+    },
+    {
+      "include": "#booleans"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.mkb",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "script-delimiters": {
+      "patterns": [
+        {
+          "name": "keyword.control.script.mkb",
+          "match": "\\$\\$\\{|\\}\\$\\$"
+        },
+        {
+          "name": "keyword.control.rocket.mkb",
+          "match": "\\{\\*|\\*\\}|\\{\\{|\\}\\}"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.mkb",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.mkb",
+          "match": "\\\\."
+        },
+        {
+          "include": "#color-codes"
+        },
+        {
+          "include": "#variables-in-string"
+        }
+      ]
+    },
+    "color-codes": {
+      "patterns": [
+        {
+          "name": "constant.other.color-code.black.mkb",
+          "match": "(&|§)0"
+        },
+        {
+          "name": "constant.other.color-code.dark-blue.mkb",
+          "match": "(&|§)1"
+        },
+        {
+          "name": "constant.other.color-code.dark-green.mkb",
+          "match": "(&|§)2"
+        },
+        {
+          "name": "constant.other.color-code.dark-aqua.mkb",
+          "match": "(&|§)3"
+        },
+        {
+          "name": "constant.other.color-code.dark-red.mkb",
+          "match": "(&|§)4"
+        },
+        {
+          "name": "constant.other.color-code.dark-purple.mkb",
+          "match": "(&|§)5"
+        },
+        {
+          "name": "constant.other.color-code.gold.mkb",
+          "match": "(&|§)6"
+        },
+        {
+          "name": "constant.other.color-code.gray.mkb",
+          "match": "(&|§)7"
+        },
+        {
+          "name": "constant.other.color-code.dark-gray.mkb",
+          "match": "(&|§)8"
+        },
+        {
+          "name": "constant.other.color-code.blue.mkb",
+          "match": "(&|§)9"
+        },
+        {
+          "name": "constant.other.color-code.green.mkb",
+          "match": "(&|§)a"
+        },
+        {
+          "name": "constant.other.color-code.aqua.mkb",
+          "match": "(&|§)b"
+        },
+        {
+          "name": "constant.other.color-code.red.mkb",
+          "match": "(&|§)c"
+        },
+        {
+          "name": "constant.other.color-code.light-purple.mkb",
+          "match": "(&|§)d"
+        },
+        {
+          "name": "constant.other.color-code.yellow.mkb",
+          "match": "(&|§)e"
+        },
+        {
+          "name": "constant.other.color-code.white.mkb",
+          "match": "(&|§)f"
+        },
+        {
+          "name": "constant.other.format-code.mkb",
+          "match": "(&|§)[klmnor]"
+        }
+      ]
+    },
+    "variables-in-string": {
+      "patterns": [
+        {
+          "name": "variable.other.mkb",
+          "match": "%[A-Za-z_][A-Za-z0-9_]*%"
+        },
+        {
+          "name": "variable.parameter.mkb",
+          "match": "\\$\\$(!|\\?|\\d|f|h|i:d|k|m|p|s|t|u|w)"
+        },
+        {
+          "name": "variable.parameter.mkb",
+          "match": "\\$\\$\\[[^\\]]+\\]"
+        },
+        {
+          "name": "variable.parameter.mkb",
+          "match": "\\$\\$<[^>]+>"
+        }
+      ]
+    },
+    "control-flow": {
+      "patterns": [
+        {
+          "name": "keyword.control.conditional.mkb",
+          "match": "(?i)\\b(IF|IFNOT|ELSEIF|ELSEIFNOT|ELSE|ENDIF|IFBEGINSWITH|IFENDSWITH|IFCONTAINS|IFMATCHES|IFENCHANTED|IFININV|IFINVISFULL|IFFILEEXISTS|IFCANHARVESTBLOCK|ELSEIFBEGINSWITH|ELSEIFENDSWITH|ELSEIFCONTAINS|ELSEIFMATCHES|ELSEIFENCHANTED|ELSEIFININV|ELSEIFINVISFULL|ELSEIFFILEEXISTS|ELSEIFCANHARVESTBLOCK)\\b"
+        },
+        {
+          "name": "keyword.control.loop.mkb",
+          "match": "(?i)\\b(FOR|FOREACH|DO|LOOP|NEXT|WHILE|UNTIL|BREAK|WHILEBEGINSWITH|WHILEENDSWITH|WHILECONTAINS|WHILEMATCHES|WHILEENCHANTED|WHILEININV|WHILEINVISFULL|WHILEFILEEXISTS|WHILECANHARVESTBLOCK|UNTILBEGINSWITH|UNTILENDSWITH|UNTILCONTAINS|UNTILMATCHES|UNTILENCHANTED|UNTILININV|UNTILINVISFULL|UNTILFILEEXISTS|UNTILCANHARVESTBLOCK)\\b"
+        },
+        {
+          "name": "keyword.control.unsafe.mkb",
+          "match": "(?i)\\b(UNSAFE|ENDUNSAFE)\\b"
+        },
+        {
+          "name": "keyword.control.function.mkb",
+          "match": "(?i)\\b(FUNCTION|ENDFUNCTION|CALL|RETURN)\\b"
+        },
+        {
+          "name": "keyword.control.switch.mkb",
+          "match": "(?i)\\b(SWITCH|CASE|DEFAULT|ENDSWITCH)\\b"
+        },
+        {
+          "name": "keyword.control.flow.mkb",
+          "match": "(?i)\\b(STOP|WAIT|EXEC|RUN)\\b"
+        }
+      ]
+    },
+    "actions": {
+      "patterns": [
+        {
+          "name": "keyword.other.action.mkb",
+          "match": "(?i)\\b(ECHO|LOG|LOGRAW|LOGTO|SET|UNSET|INC|DEC|ASSIGN|TOGGLE|PUT|PUSH|POP|SPLIT|JOIN|REPLACE|REGEXREPLACE|MATCH|INDEXOF|LCASE|UCASE|STRIP|TRIM|ENCODE|DECODE|RANDOM|SQRT|CALC|MOD|PROMPT|GUI|PRESS|TYPE|KEY|KEYDOWN|KEYUP|TOGGLEKEY|LOOK|LOOKS|SPRINT|UNSPRINT|PICK|SLOT|SLOTCLICK|SLOTMIDDLECLICK|GETSLOT|GETSLOTITEM|GETSLOTITEMEXT|GETSLOTITEMNBT|GETSLOTITEMENCHANTS|GETSLOTITEMINV|GETSLOTINV|SETSLOTITEM|INVENTORYUP|INVENTORYDOWN|CRAFT|CRAFTANDWAIT|CLEARCRAFTING|STORE|STOREOVER|DISCONNECT|RESPAWN|PLAYSOUND|PLACESIGN|GETSIGNTEXT|SETSIGNTEXT|GETHITSIGNTEXT|TRACE|GETID|GETIDREL|TILEID|TILENAME|ITEMID|ITEMNAME|GETITEMINFO|CONFIG|IMPORT|UNIMPORT|BIND|SETLABEL|GETPROPERTY|SETPROPERTY|FOG|FOV|GAMMA|MUSIC|VOLUME|SENSITIVITY|SETRES|SHADERGROUP|RESOURCEPACKS|RELOADRESOURCES|CAMERA|CHATFILTER|FILTER|MODIFY|PASS|CLEARCHAT|CHATHEIGHT|CHATHEIGHTFOCUSED|CHATOPACITY|CHATSCALE|CHATVISIBLE|CHATWIDTH|POPUPMESSAGE|TITLE|TOAST|SHOWGUI|BINDGUI|REPL|ACHIEVEMENTGET|HTTP|HTTPGET|HTTPPOST|HTTPPUT|HTTPDELETE|SETREQUESTHEADER|URLENCODE|READFILE|WRITEFILE|MKDIR|FILEEXISTS|GETCLIPBOARD|SETCLIPBOARD|SORT|SHUFFLE|ARRAYSIZE|ISRUNNING|IIF|EVAL|CHAR|NOTIFY|GETMOUSEITEM|GETEMPTYSLOTS|GETCHESTNAME|GETFISHHOOK|GETDENSITY|GETITEMSTACKSIZE|GETPERCENTAGE|GETSLOTPOSITIONS|PRESSBUTTON|GETSLOTNBT|GETPROP|TRUNC|ACKERMANN|CALCSTACKS|PICKMOD|ANTIGHOST|ADDANIM|EVENT|CHAT|GETKEYBIND|SETKEYBIND|SENDMESSAGE|SELECTCHANNEL|ENCRYPT|DECRYPT|REMOVE|MAP|PARTICLE|COUNTITEM|COUNTITEMINV|CREATECONTROL|DELETECONTROL|TIMESTAMPTODATE|TIME|GETGUINAME|INVFULL|BARITONE|GOTO|SETTING|CANCEL|PAUSE|RESUME|MINE|FARM|SELSTART|SELEND|SELCLEAR|SELREPLACE|STRLEN|GETBREAKSPEED|POLLEVENT|AWAIT|SETANVILTEXT|RECONNECT|BETTERECHO|RESTART|CODEEXPORT|RUNSCRIPT|GETMAPDATA|GETMACROTYPE|GETMKBKEYBIND|REQUIRE|SETMACROTYPE|SETMKBKEYBIND|CENTRALIZE|SETWINDOWTITLE|TAKESCREENSHOT|RENDER|UNRENDER|RENDERZERO|GETBALANCE|GETBITS|GETLOCATION|GETSCOREBOARD|GETTABLISTFOOTER|GETTABLISTHEADER|GETTITLE|GETSUBTITLE|GETBOSSBARTEXT|GETBOSSBARCOLOR|GETBOSSBARPERCENTAGE|FORMATNUMBER|GETPLAYERUUID|TEAMMEMBERS|SCORE|COUNTDOWNTO|COUNTDOWNFROM|COUNTER|COUNTUP|LEFTPAD|TIMETOSEC|SECTOTIME|CALCYAWTO|UNIX|NULL|OLDNAME|ADDDOCS|LISTDOCS|JSONADD|JSONREMOVE|GETJSONASARRAY|JSONARRAYADD|JSONARRAYGET|JSONGET|ISJSONOBJECT|ISJSONPRIMITIVE|ISJSONARRAY|ISINTEGER|ISSTRING|ISFLOAT|ISBOOLEAN|ISNUMBER|GETJSONKEYS|JSONARRAYSIZE|JSONHAS|FUNCTIONNOTEXISTING)\\b"
+        }
+      ]
+    },
+    "iterators": {
+      "patterns": [
+        {
+          "name": "support.type.iterator.mkb",
+          "match": "(?i)\\b(ITERATORS|CONTROLS|TEAMS|SCORES|PLAYERS|TRADES|ENCHANTMENTS|ENV|RUNNING|EFFECTS|ENTITIES|OBJECTIVES|ACTIONS|EVENTS|PROPERTIES|INVENTORY|FUNCTIONS)\\b"
+        }
+      ]
+    },
+    "keybinds": {
+      "patterns": [
+        {
+          "name": "support.constant.keybind.mkb",
+          "match": "(?i)\\b(FORWARD|BACK|LEFT|RIGHT|JUMP|SNEAK|PLAYERLIST|SPRINT|INVENTORY|DROP|CHAT|ATTACK|USE|PICK|SCREENSHOT|SMOOTHCAMERA|SWAPHANDS)\\b"
+        },
+        {
+          "name": "support.constant.key.mkb",
+          "match": "(?i)\\b(KEY_[A-Z0-9_]+|ALT|CTRL|SHIFT|LMOUSE|RMOUSE|MIDDLEMOUSE)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "(?i)(FUNCTION)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": {
+              "name": "keyword.control.function.mkb"
+            },
+            "2": {
+              "name": "entity.name.function.mkb"
+            }
+          }
+        },
+        {
+          "match": "(?i)(CALL)\\s*\\(\\s*([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.function.mkb"
+            },
+            "2": {
+              "name": "entity.name.function.mkb"
+            }
+          }
+        },
+        {
+          "match": "([A-Za-z_][A-Za-z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.call.mkb"
+            }
+          }
+        }
+      ]
+    },
+    "parameters": {
+      "patterns": [
+        {
+          "name": "variable.parameter.special.mkb",
+          "match": "\\$\\$!"
+        },
+        {
+          "name": "variable.parameter.special.mkb",
+          "match": "\\$\\$\\?"
+        },
+        {
+          "name": "variable.parameter.numeric.mkb",
+          "match": "\\$\\$\\d+"
+        },
+        {
+          "name": "variable.parameter.named.mkb",
+          "match": "\\$\\$[fhkmpstuw]"
+        },
+        {
+          "name": "variable.parameter.named.mkb",
+          "match": "\\$\\$i:d"
+        },
+        {
+          "name": "variable.parameter.array.mkb",
+          "match": "\\$\\$\\[[^\\]]+\\]"
+        },
+        {
+          "name": "variable.parameter.file.mkb",
+          "match": "\\$\\$<[^>]+\\.txt>"
+        }
+      ]
+    },
+    "variables-builtin": {
+      "patterns": [
+        {
+          "name": "variable.language.mkb",
+          "match": "(?i)%(AMBIENTVOLUME|ARMOUR|ATTACKPOWER|ATTACKSPEED|BIOME|BLOCKVOLUME|BOOTS|BOOTSDAMAGE|BOOTSDURABILITY|BOOTSID|BOOTSNAME|BOWCHARGE|CAMERA|CANFLY|CARDINALYAW|CHESTPLATE|CHESTPLATEDAMAGE|CHESTPLATEDURABILITY|CHESTPLATEID|CHESTPLATENAME|CHUNKUPDATES|CONFIG|CONTAINERSLOTS|COOLDOWN|DATETIME|DATE|DAYTICKS|DAYTIME|DAY|DIFFICULTY|DIMENSION|DIRECTION|DISPLAYHEIGHT|DISPLAYNAME|DISPLAYWIDTH|DURABILITY|FILESEPARATOR|FLYING|FOV|FPS|GAMEMODE|GAMMA|GUI|HACKED|HEALTH|HELMDAMAGE|HELMDURABILITY|HELMID|HELMNAME|HIT|HITDATA|HITID|HITNAME|HITPROGRESS|HITSIDE|HITUUID|HITX|HITY|HITZ|HOSTILEVOLUME|HUNGER|INVSLOT|ITEM|ITEMCODE|ITEMDAMAGE|ITEMIDDMG|ITEMNAME|ITEMUSEPCT|ITEMUSETICKS|KEYID|KEYNAME|LATENCY|LEGGINGS|LEGGINGSDAMAGE|LEGGINGSDURABILITY|LEGGINGSID|LEGGINGSNAME|LEVEL|LIGHT|LOCALDIFFICULTY|MACROSCONFIGDIR|MAINHAND|MAINHANDCOOLDOWN|MAINHANDDURABILITY|MAINHANDITEM|MAINHANDITEMCODE|MAINHANDITEMDAMAGE|MAINHANDITEMIDDMG|MAINHANDITEMNAME|MAINHANDSTACKSIZE|MAXPLAYERS|MINECRAFTDIR|MODE|MODULEAEI|MODULEANVIL|MODULEBARITONE|MODULECLIPBOARD|MODULEFARHIT|MODULEFUNCTIONS|MODULEGETSLOTITEMEXT|MODULEHTTP|MODULEJSON|MODULENEI|MODULESIGNTEXT|MODULESWITCHCASE|MODULETITLE|MUSIC|NEUTRALVOLUME|NOTIFICATIONMODULE|OFFHAND|OFFHANDCOOLDOWN|OFFHANDDURABILITY|OFFHANDITEM|OFFHANDITEMCODE|OFFHANDITEMDAMAGE|OFFHANDITEMIDDMG|OFFHANDITEMNAME|OFFHANDSTACKSIZE|ONLINEPLAYERS|OXYGEN|PITCH|PLAYERVOLUME|RAIN|RECORDVOLUME|RESOURCEPACKS|SATURATION|SCREENNAME|SCREEN|SEED|SENSITIVITY|SERVERMOTD|SERVERNAME|SERVER|SHADERGROUP|SOUND|STACKSIZE|TICKS|TIMESTAMP|TIME|TOTALTICKS|TOTALXP|UNIQUEID|UUID|VEHICLEHEALTH|VEHICLE|WEATHERVOLUME|XPOSF|XPOS|XP|YAW|YPOSF|YPOS|ZPOSF|ZPOS|FARHIT|FARHITID|FARHITDATA|FARHITNAME|FARHITSIDE|FARHITX|FARHITY|FARHITZ|FARHITUUID|FARHITDIST|TRACE|TRACEID|TRACEDATA|TRACENAME|TRACEPROGRESS|TRACESIDE|TRACEUUID|TRACETYPE|TRACEX|TRACEY|TRACEZ|ENTITYTYPE|ENTITYNAME|ENTITYUUID|ENTITYXPOSF|ENTITYYPOSF|ENTITYZPOSF|ENTITYXPOS|ENTITYYPOS|ENTITYZPOS|ENTITYTAG|ENTITYDX|ENTITYDY|ENTITYDZ|ENTITYDISTANCE|ENTITYPITCHFROMPLAYER|ENTITYYAWFROMPLAYER|ENTITYNBTKEYS|ENTITYNBT|ENTITYDIR|ENTITYPITCH|ENTITYYAW|ENTITYHEALTH|ENTITYMAXHEALTH|ENTITYISITEM|ENTITYITEMAGE|ENTITYITEMOWNER|ENTITYITEMTHROWER|ENTITYITEMNAME|ENTITYITEMUNLOCALIZEDNAME|ENTITYITEMCOUNT|ENTITYITEMDISPLAYNAME|ENTITYITEMDAMAGE|ENTITYITEMMAXDAMAGE|ENTITYITEMMETADATA|ENTITYITEMENCHANTED|ENTITYITEMSTACKABLE|PLAYER|PLAYERNAME|PLAYERUUID|PLAYERDISPLAYNAME|PLAYERTEAM|PLAYERPING|PLAYERISLEGACY|TEAMALLOWFRIENDLYFIRE|TEAMCOLLISIONRULE|TEAMCOLOR|TEAMDEATHMESSAGEVISIBILITY|TEAMDISPLAYNAME|TEAMNAME|TEAMNAMETAGVISIBILITY|TEAMSEEFRIENDLYINVISIBLES|TEAMPREFIX|TEAMSUFFIX|TEAMMEMBERS|OBJECTIVECRITERIA|OBJECTIVEDISPLAYNAME|OBJECTIVENAME|OBJECTIVERENDERTYPE|SCOREOBJECTIVENAME|SCOREPLAYERNAME|SCOREVALUE|REASON|CHAT|CHATCHAT|CHATCLEAN|CHATPLAYER|CHATMESSAGE|CHATJSON|OLDINVSLOT|PICKUPAMOUNT|PICKUPITEM|PICKUPDATA|PICKUPID|JOINEDPLAYER|SOUNDXPOSF|SOUNDYPOSF|SOUNDZPOSF|SOUNDXPOS|SOUNDYPOS|SOUNDZPOS|SOUNDCANREPEAT|SOUNDATTENUATIONTYPE|SOUNDCATEGORY|SOUNDPITCH|SOUNDVOLUME|SOUNDRESOURCE|NEWEFFECT|NEWEFFECTID|NEWEFFECTNAME|NEWEFFECTPOWER|NEWEFFECTTIME|BARITONE|PATHFINDING|FARMING|MINING|FOLLOWING|BUILDING|ALLOWBREAK|ALLOWPLACE|ALLOWSPRINT|ALLOWPARKOUR|ALLOWINVENTORY|ALLOWWALKONBOTTOMSLAB|ALLOWWATERBUCKETFALL|BLOCKBREAKADDITIONALMENTPENALTY|BLOCKPLACEMENTPENALTY|BLOCKREACHDISTANCE|MAXFALLHEIGHTNOWATER|FREELOOK|REPLANTCROPS|EHITX|EHITY|EHITZ|SLOTINDEX|SLOTID|SLOTSTACKSIZE|SLOTDATAVAR|SLOTTAG|MACROID|MACRONAME|MACROTIME|PROPVALUE|PROPNAME|VARNAME|EFFECTTIME|EFFECTPOWER|EFFECTNAME|EFFECTID|EFFECT|CONTROLID|CONTROLTYPE|CONTROLNAME|ENCHANTMENTPOWER|ENCHANTMENT|ENCHANTMENTNAME|ITERATORNAME|TRADEBUYITEM|TRADEBUYITEMAMOUNT|TRADEBUYITEM2|TRADEBUYITEM2AMOUNT|TRADESELLITEM|TRADESELLITEMAMOUNT|TRADEUSES|TRADEMAXUSES|SIGNTEXT|POLLALL|DOLLARS|DOLLAR|RECONNECT|FUNCTIONNAME)%"
+        }
+      ]
+    },
+    "variables-user": {
+      "patterns": [
+        {
+          "name": "variable.other.numeric.mkb",
+          "match": "#[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "variable.other.string.mkb",
+          "match": "&[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "variable.other.label.mkb",
+          "match": "@[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "variable.other.array.mkb",
+          "match": "[A-Za-z_][A-Za-z0-9_]*\\[\\]"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.true.mkb",
+          "match": "(?i)\\bTRUE\\b"
+        },
+        {
+          "name": "constant.language.boolean.false.mkb",
+          "match": "(?i)\\bFALSE\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.time.mkb",
+          "match": "-?\\d+(\\.\\d+)?(ms|t)\\b"
+        },
+        {
+          "name": "constant.numeric.float.mkb",
+          "match": "-?\\d+\\.\\d+"
+        },
+        {
+          "name": "constant.numeric.integer.mkb",
+          "match": "-?\\d+"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.mkb",
+          "match": "==|!=|>=|<=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.mkb",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.arithmetic.mkb",
+          "match": "\\+|-|\\*|/"
+        },
+        {
+          "name": "keyword.operator.assignment.mkb",
+          "match": ":=|="
+        },
+        {
+          "name": "keyword.operator.range.mkb",
+          "match": "\\.\\.\\.|=>"
+        },
+        {
+          "name": "keyword.operator.word.mkb",
+          "match": "(?i)\\b(TO|AS|STEP)\\b"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.mkb",
+          "match": ";|,"
+        },
+        {
+          "name": "punctuation.bracket.mkb",
+          "match": "\\(|\\)|\\[|\\]|\\{|\\}"
+        },
+        {
+          "name": "punctuation.accessor.mkb",
+          "match": "%"
+        }
+      ]
+    }
+  }
+}

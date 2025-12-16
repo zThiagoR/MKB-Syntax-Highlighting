@@ -1,0 +1,64 @@
+{
+  "name": "mkb-syntax-highlighting",
+  "displayName": "MKB Syntax Highlighting",
+  "description": "Syntax highlighting, snippets, color theme and autocomplete for Macro Keybind Mod (MKB) scripts for Minecraft",
+  "version": "1.0.0",
+  "publisher": "zThiagoR",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Themes",
+    "Language Packs"
+  ],
+  "keywords": [
+    "mkb",
+    "macro",
+    "keybind",
+    "minecraft",
+    "macro keybind mod"
+  ],
+  "icon": "images/icon.png",
+  "_iconNote": "Convert images/icon.svg to PNG (128x128) for publishing",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zthiagor/mkb-syntax-highlighting"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "mkb",
+        "aliases": [
+          "MKB",
+          "Macro Keybind",
+          "Macro Keybind Mod",
+          "Minecraft Macro Keybinds"
+        ],
+        "extensions": [],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mkb",
+        "scopeName": "source.mkb",
+        "path": "./syntaxes/mkb.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "mkb",
+        "path": "./snippets/mkb.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "MKB Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/mkb-dark-color-theme.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "name": "MKB Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1E1E1E",
+    "editor.foreground": "#FFFFFF",
+    "editor.lineHighlightBackground": "#2D2D2D",
+    "editor.selectionBackground": "#264F78",
+    "editorCursor.foreground": "#FFFFFF",
+    "editorWhitespace.foreground": "#3B3B3B"
+  },
+  "tokenColors": [
+    {
+      "name": "Source MKB",
+      "scope": "source.mkb",
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "Comments",
+      "scope": [
+        "comment.line.double-slash.mkb"
+      ],
+      "settings": {
+        "foreground": "#AAAAAA",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Strings",
+      "scope": [
+        "string.quoted.double.mkb"
+      ],
+      "settings": {
+        "foreground": "#55FF55"
+      }
+    },
+    {
+      "name": "Keywords - Control Flow",
+      "scope": [
+        "keyword.control.conditional.mkb",
+        "keyword.control.loop.mkb",
+        "keyword.control.unsafe.mkb",
+        "keyword.control.function.mkb",
+        "keyword.control.switch.mkb",
+        "keyword.control.flow.mkb",
+        "keyword.control.script.mkb",
+        "keyword.control.rocket.mkb"
+      ],
+      "settings": {
+        "foreground": "#AA00AA",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Keywords - Actions",
+      "scope": [
+        "keyword.other.action.mkb"
+      ],
+      "settings": {
+        "foreground": "#FF55FF"
+      }
+    },
+    {
+      "name": "Punctuation",
+      "scope": [
+        "punctuation.separator.mkb",
+        "punctuation.bracket.mkb",
+        "punctuation.accessor.mkb"
+      ],
+      "settings": {
+        "foreground": "#FF55FF"
+      }
+    },
+    {
+      "name": "Numbers",
+      "scope": [
+        "constant.numeric.integer.mkb",
+        "constant.numeric.float.mkb",
+        "constant.numeric.time.mkb"
+      ],
+      "settings": {
+        "foreground": "#5555FF"
+      }
+    },
+    {
+      "name": "Boolean True",
+      "scope": [
+        "constant.language.boolean.true.mkb"
+      ],
+      "settings": {
+        "foreground": "#00AA00",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Boolean False",
+      "scope": [
+        "constant.language.boolean.false.mkb"
+      ],
+      "settings": {
+        "foreground": "#AA0000",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Variables - Built-in",
+      "scope": [
+        "variable.language.mkb"
+      ],
+      "settings": {
+        "foreground": "#55FFFF"
+      }
+    },
+    {
+      "name": "Variables - User Numeric",
+      "scope": [
+        "variable.other.numeric.mkb"
+      ],
+      "settings": {
+        "foreground": "#FF5555"
+      }
+    },
+    {
+      "name": "Variables - User String",
+      "scope": [
+        "variable.other.string.mkb"
+      ],
+      "settings": {
+        "foreground": "#FF5555"
+      }
+    },
+    {
+      "name": "Variables - Labels",
+      "scope": [
+        "variable.other.label.mkb"
+      ],
+      "settings": {
+        "foreground": "#FF5555"
+      }
+    },
+    {
+      "name": "Variables - Arrays",
+      "scope": [
+        "variable.other.array.mkb"
+      ],
+      "settings": {
+        "foreground": "#FFAA00"
+      }
+    },
+    {
+      "name": "Parameters",
+      "scope": [
+        "variable.parameter.special.mkb",
+        "variable.parameter.numeric.mkb",
+        "variable.parameter.named.mkb",
+        "variable.parameter.array.mkb",
+        "variable.parameter.file.mkb",
+        "variable.parameter.mkb"
+      ],
+      "settings": {
+        "foreground": "#FFAA00"
+      }
+    },
+    {
+      "name": "Operators",
+      "scope": [
+        "keyword.operator.comparison.mkb",
+        "keyword.operator.logical.mkb",
+        "keyword.operator.arithmetic.mkb",
+        "keyword.operator.assignment.mkb",
+        "keyword.operator.range.mkb"
+      ],
+      "settings": {
+        "foreground": "#FFFF55"
+      }
+    },
+    {
+      "name": "Operators - Word",
+      "scope": [
+        "keyword.operator.word.mkb"
+      ],
+      "settings": {
+        "foreground": "#00AAAA"
+      }
+    },
+    {
+      "name": "Iterators",
+      "scope": [
+        "support.type.iterator.mkb"
+      ],
+      "settings": {
+        "foreground": "#55FFFF"
+      }
+    },
+    {
+      "name": "Keybinds",
+      "scope": [
+        "support.constant.keybind.mkb",
+        "support.constant.key.mkb"
+      ],
+      "settings": {
+        "foreground": "#55FFFF"
+      }
+    },
+    {
+      "name": "Functions",
+      "scope": [
+        "entity.name.function.mkb",
+        "entity.name.function.call.mkb"
+      ],
+      "settings": {
+        "foreground": "#B9F2FF"
+      }
+    },
+    {
+      "name": "Escape Characters",
+      "scope": [
+        "constant.character.escape.mkb"
+      ],
+      "settings": {
+        "foreground": "#FFAA00"
+      }
+    },
+    {
+      "name": "Color Code - Black (&0)",
+      "scope": "constant.other.color-code.black.mkb",
+      "settings": {
+        "foreground": "#000000",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Color Code - Dark Blue (&1)",
+      "scope": "constant.other.color-code.dark-blue.mkb",
+      "settings": {
+        "foreground": "#0000AA"
+      }
+    },
+    {
+      "name": "Color Code - Dark Green (&2)",
+      "scope": "constant.other.color-code.dark-green.mkb",
+      "settings": {
+        "foreground": "#00AA00"
+      }
+    },
+    {
+      "name": "Color Code - Dark Aqua (&3)",
+      "scope": "constant.other.color-code.dark-aqua.mkb",
+      "settings": {
+        "foreground": "#00AAAA"
+      }
+    },
+    {
+      "name": "Color Code - Dark Red (&4)",
+      "scope": "constant.other.color-code.dark-red.mkb",
+      "settings": {
+        "foreground": "#AA0000"
+      }
+    },
+    {
+      "name": "Color Code - Dark Purple (&5)",
+      "scope": "constant.other.color-code.dark-purple.mkb",
+      "settings": {
+        "foreground": "#AA00AA"
+      }
+    },
+    {
+      "name": "Color Code - Gold (&6)",
+      "scope": "constant.other.color-code.gold.mkb",
+      "settings": {
+        "foreground": "#FFAA00"
+      }
+    },
+    {
+      "name": "Color Code - Gray (&7)",
+      "scope": "constant.other.color-code.gray.mkb",
+      "settings": {
+        "foreground": "#AAAAAA"
+      }
+    },
+    {
+      "name": "Color Code - Dark Gray (&8)",
+      "scope": "constant.other.color-code.dark-gray.mkb",
+      "settings": {
+        "foreground": "#555555"
+      }
+    },
+    {
+      "name": "Color Code - Blue (&9)",
+      "scope": "constant.other.color-code.blue.mkb",
+      "settings": {
+        "foreground": "#5555FF"
+      }
+    },
+    {
+      "name": "Color Code - Green (&a)",
+      "scope": "constant.other.color-code.green.mkb",
+      "settings": {
+        "foreground": "#55FF55"
+      }
+    },
+    {
+      "name": "Color Code - Aqua (&b)",
+      "scope": "constant.other.color-code.aqua.mkb",
+      "settings": {
+        "foreground": "#55FFFF"
+      }
+    },
+    {
+      "name": "Color Code - Red (&c)",
+      "scope": "constant.other.color-code.red.mkb",
+      "settings": {
+        "foreground": "#FF5555"
+      }
+    },
+    {
+      "name": "Color Code - Light Purple (&d)",
+      "scope": "constant.other.color-code.light-purple.mkb",
+      "settings": {
+        "foreground": "#FF55FF"
+      }
+    },
+    {
+      "name": "Color Code - Yellow (&e)",
+      "scope": "constant.other.color-code.yellow.mkb",
+      "settings": {
+        "foreground": "#FFFF55"
+      }
+    },
+    {
+      "name": "Color Code - White (&f)",
+      "scope": "constant.other.color-code.white.mkb",
+      "settings": {
+        "foreground": "#FFFFFF"
+      }
+    },
+    {
+      "name": "Format Codes (bold, italic, underline)",
+      "scope": "constant.other.format-code.mkb",
+      "settings": {
+        "foreground": "#AAAAAA",
+        "fontStyle": "italic"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+// Exemplo de script MKB para testar syntax highlighting
+// Este é um comentário
+
+$${
+    // Variáveis built-in
+    ECHO("Saúde: %HEALTH% / Posição: %XPOS%, %YPOS%, %ZPOS%");
+    ECHO("Bioma: %BIOME% - Dimensão: %DIMENSION%");
+
+    // Variáveis do usuário
+    SET(#contador, 0);
+    SET(&nome, "Player");
+    
+    // Arrays
+    SPLIT(",", "item1,item2,item3", itens[]);
+    ARRAYSIZE(#tamanho, itens[]);
+    
+    // Condicional simples
+    IF(%HEALTH% < 10);
+        ECHO("&cVida baixa! Cure-se!");
+        PLAYSOUND("entity.player.hurt", 1.0, 1.0);
+    ELSE;
+        ECHO("&aVida OK");
+    ENDIF;
+    
+    // Loop FOR
+    FOR(#i = 1 TO 5);
+        LOG("Contagem: %#i%");
+        WAIT(500ms);
+    NEXT;
+    
+    // ForEach com iterador
+    FOREACH(inventory);
+        ECHO("Item: %ITEM% x%STACKSIZE%");
+    NEXT;
+    
+    // ForEach com array
+    FOREACH(itens[] AS &item);
+        LOG("Processando: %&item%");
+    NEXT;
+    
+    // Loop DO com condição
+    DO(100);
+        INC(#contador);
+        WAIT(1t);
+    UNTIL(#contador >= 50);
+    
+    // Funções customizadas
+    FUNCTION saudar(&mensagem);
+        ECHO("&e[MKB] &f%&mensagem%");
+    ENDFUNCTION;
+    
+    CALL(saudar, "Olá mundo!");
+    
+    // Switch/Case
+    SWITCH(%GAMEMODE%);
+        CASE(0);
+            ECHO("Modo Survival");
+        CASE(1);
+            ECHO("Modo Creative");
+        CASE(2);
+            ECHO("Modo Adventure");
+        DEFAULT;
+            ECHO("Modo Spectator");
+    ENDSWITCH;
+    
+    // Operadores e expressões
+    IF(%HEALTH% >= 10 && %HUNGER% > 5);
+        SPRINT;
+    ENDIF;
+    
+    CALC(#resultado, (%XPOS% * 2) + 100);
+    
+    // Strings com cores
+    ECHO("&1Azul &2Verde &3Aqua &4Vermelho &5Roxo &6Dourado");
+    ECHO("§aVerde §bCiano §cVermelho §dRosa §eAmarelo §fBranco");
+    
+    // Parâmetros especiais
+    // $$! = chat message
+    // $$? = event type
+    // $$[name] = named parameter
+    // $$<file.txt> = file parameter
+    
+    // Keybinds
+    KEYDOWN(FORWARD);
+    WAIT(2);
+    KEYUP(FORWARD);
+    
+    PRESS(KEY_W);
+    TOGGLEKEY(SPRINT);
+    
+    // Inline IF
+    SET(&status, IIF(%HEALTH% > 10, "Saudável", "Ferido"));
+    
+    // Unsafe block
+    UNSAFE(1000);
+        DO;
+            // Código que pode executar muitas vezes
+            WAIT(1ms);
+        UNTIL(FALSE);
+    ENDUNSAFE;
+    
+    // Arquivos
+    WRITEFILE("config.txt", "valor=123");
+    READFILE("config.txt", &conteudo);
+    
+    // HTTP
+    HTTPGET("https://api.example.com/data", &resposta);
+    
+    STOP;
+}$$

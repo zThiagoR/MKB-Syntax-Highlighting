@@ -1,0 +1,521 @@
+{
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "IF(${1:condition});",
+      "\t$0",
+      "ENDIF;"
+    ],
+    "description": "If conditional block"
+  },
+  "If-Else Statement": {
+    "prefix": "ifelse",
+    "body": [
+      "IF(${1:condition});",
+      "\t$2",
+      "ELSE;",
+      "\t$3",
+      "ENDIF;"
+    ],
+    "description": "If-Else conditional block"
+  },
+  "If Begins With": {
+    "prefix": "ifbeginswith",
+    "body": [
+      "IFBEGINSWITH(${1:haystack},${2:needle});",
+      "\t$0",
+      "ENDIF;"
+    ],
+    "description": "Executes if the haystack starts with the needle"
+  },
+  "If Contains": {
+    "prefix": "ifcontains",
+    "body": [
+      "IFCONTAINS(${1:haystack},${2:needle});",
+      "\t$0",
+      "ENDIF;"
+    ],
+    "description": "Executes if the haystack contains the needle"
+  },
+  "If Ends With": {
+    "prefix": "ifendswith",
+    "body": [
+      "IFENDSWITH(${1:haystack},${2:needle});",
+      "\t$0",
+      "ENDIF;"
+    ],
+    "description": "Executes if the haystack ends with the needle"
+  },
+  "If Matches": {
+    "prefix": "ifmatches",
+    "body": [
+      "IFMATCHES(${1:subject},${2:pattern},&${3:target});",
+      "\t$0",
+      "ENDIF;"
+    ],
+    "description": "Executes if the subject matches the regex pattern"
+  },
+  "If In Inventory": {
+    "prefix": "ifininv",
+    "body": [
+      "IFININV(${1:mode},${2:items});",
+      "\t$0",
+      "ENDIF;"
+    ],
+    "description": "Executes if the items are in the inventory"
+  },
+  "If Inventory Is Full": {
+    "prefix": "ifinvisfull",
+    "body": [
+      "IFINVISFULL(${1:item});",
+      "\t$0",
+      "ENDIF;"
+    ],
+    "description": "Executes if the inventory is full"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "FOR(#${1:i},${2:0},${3:10});",
+      "\t$0",
+      "NEXT;"
+    ],
+    "description": "For loop with numeric variable"
+  },
+  "For Loop (To Syntax)": {
+    "prefix": "forto",
+    "body": [
+      "FOR(#${1:i} = ${2:0} TO ${3:10});",
+      "\t$0",
+      "NEXT;"
+    ],
+    "description": "For loop using TO syntax"
+  },
+  "For Loop (Step)": {
+    "prefix": "forstep",
+    "body": [
+      "FOR(#${1:i} = ${2:0} TO ${3:10} STEP ${4:1});",
+      "\t$0",
+      "NEXT;"
+    ],
+    "description": "For loop with step value"
+  },
+  "ForEach Loop": {
+    "prefix": "foreach",
+    "body": [
+      "FOREACH(${1:iterator});",
+      "\t$0",
+      "NEXT;"
+    ],
+    "description": "ForEach loop over an iterator"
+  },
+  "ForEach Array": {
+    "prefix": "foreacharray",
+    "body": [
+      "FOREACH(${1:array}[],&${2:content},#${3:index});",
+      "\t$0",
+      "NEXT;"
+    ],
+    "description": "ForEach loop over an array"
+  },
+  "ForEach Array (As Syntax)": {
+    "prefix": "foreachas",
+    "body": [
+      "FOREACH(${1:array}[] AS &${2:content});",
+      "\t$0",
+      "NEXT;"
+    ],
+    "description": "ForEach loop using AS syntax"
+  },
+  "Do Loop": {
+    "prefix": "do",
+    "body": [
+      "DO(${1:count});",
+      "\t$0",
+      "LOOP;"
+    ],
+    "description": "Do loop with optional count"
+  },
+  "Do While Loop": {
+    "prefix": "dowhile",
+    "body": [
+      "DO(${1:count});",
+      "\t$0",
+      "WHILE(${2:condition});"
+    ],
+    "description": "Do loop with while condition"
+  },
+  "Do Until Loop": {
+    "prefix": "dountil",
+    "body": [
+      "DO(${1:count});",
+      "\t$0",
+      "UNTIL(${2:condition});"
+    ],
+    "description": "Do loop with until condition"
+  },
+  "Function Definition": {
+    "prefix": "function",
+    "body": [
+      "FUNCTION ${1:name}(${2:params});",
+      "\t$0",
+      "ENDFUNCTION;"
+    ],
+    "description": "Define a custom function"
+  },
+  "Call Function": {
+    "prefix": "call",
+    "body": "CALL(${1:functionName});",
+    "description": "Call a custom function"
+  },
+  "Switch Statement": {
+    "prefix": "switch",
+    "body": [
+      "SWITCH(${1:expression});",
+      "\tCASE(${2:value});",
+      "\t\t$0",
+      "\tDEFAULT;",
+      "\t\t",
+      "ENDSWITCH;"
+    ],
+    "description": "Switch/Case statement"
+  },
+  "Unsafe Block": {
+    "prefix": "unsafe",
+    "body": [
+      "UNSAFE(${1:executions});",
+      "\t$0",
+      "ENDUNSAFE;"
+    ],
+    "description": "Unsafe block with maximum executions"
+  },
+  "Script Block": {
+    "prefix": "script",
+    "body": [
+      "$${",
+      "\t$0",
+      "}$$"
+    ],
+    "description": "Script delimiter block"
+  },
+  "Echo": {
+    "prefix": "echo",
+    "body": "ECHO(\"${1:message}\");",
+    "description": "Display a message in chat (client-side)"
+  },
+  "Log": {
+    "prefix": "log",
+    "body": "LOG(\"${1:message}\");",
+    "description": "Send a message to chat"
+  },
+  "LogRaw": {
+    "prefix": "lograw",
+    "body": "LOGRAW(\"${1:json}\");",
+    "description": "Send a raw JSON message to chat"
+  },
+  "Wait": {
+    "prefix": "wait",
+    "body": "WAIT(${1:time});",
+    "description": "Pause script execution (seconds, ms suffix for milliseconds, t suffix for ticks)"
+  },
+  "Wait Milliseconds": {
+    "prefix": "waitms",
+    "body": "WAIT(${1:100}ms);",
+    "description": "Pause script execution in milliseconds"
+  },
+  "Wait Ticks": {
+    "prefix": "waitt",
+    "body": "WAIT(${1:20}t);",
+    "description": "Pause script execution in game ticks"
+  },
+  "Set Variable": {
+    "prefix": "set",
+    "body": "SET(${1:variable},${2:value});",
+    "description": "Set a variable value"
+  },
+  "Unset Variable": {
+    "prefix": "unset",
+    "body": "UNSET(${1:variable});",
+    "description": "Remove a variable"
+  },
+  "Increment": {
+    "prefix": "inc",
+    "body": "INC(#${1:variable});",
+    "description": "Increment a numeric variable"
+  },
+  "Decrement": {
+    "prefix": "dec",
+    "body": "DEC(#${1:variable});",
+    "description": "Decrement a numeric variable"
+  },
+  "Random": {
+    "prefix": "random",
+    "body": "RANDOM(#${1:variable},${2:min},${3:max});",
+    "description": "Generate a random number"
+  },
+  "Press Key": {
+    "prefix": "press",
+    "body": "PRESS(${1:key});",
+    "description": "Press a key"
+  },
+  "Type Text": {
+    "prefix": "type",
+    "body": "TYPE(\"${1:text}\");",
+    "description": "Type text as if from keyboard"
+  },
+  "Key Down": {
+    "prefix": "keydown",
+    "body": "KEYDOWN(${1:key});",
+    "description": "Hold a key down"
+  },
+  "Key Up": {
+    "prefix": "keyup",
+    "body": "KEYUP(${1:key});",
+    "description": "Release a held key"
+  },
+  "Toggle Key": {
+    "prefix": "togglekey",
+    "body": "TOGGLEKEY(${1:key});",
+    "description": "Toggle a key state"
+  },
+  "Slot": {
+    "prefix": "slot",
+    "body": "SLOT(${1:slot});",
+    "description": "Switch to hotbar slot (0-8)"
+  },
+  "Slot Click": {
+    "prefix": "slotclick",
+    "body": "SLOTCLICK(${1:slot},${2:button},${3:shift});",
+    "description": "Click a slot in the current GUI"
+  },
+  "Get Slot Item": {
+    "prefix": "getslotitem",
+    "body": "GETSLOTITEM(${1:slot},&${2:name},#${3:stacksize},#${4:damage});",
+    "description": "Get item information from a slot"
+  },
+  "Look": {
+    "prefix": "look",
+    "body": "LOOK(${1:yaw},${2:pitch});",
+    "description": "Set player look direction"
+  },
+  "Look At": {
+    "prefix": "looks",
+    "body": "LOOKS(${1:x},${2:y},${3:z});",
+    "description": "Look at specific coordinates"
+  },
+  "Sprint": {
+    "prefix": "sprint",
+    "body": "SPRINT;",
+    "description": "Start sprinting"
+  },
+  "Unsprint": {
+    "prefix": "unsprint",
+    "body": "UNSPRINT;",
+    "description": "Stop sprinting"
+  },
+  "Pick": {
+    "prefix": "pick",
+    "body": "PICK(${1:item});",
+    "description": "Find and select an item in hotbar"
+  },
+  "Disconnect": {
+    "prefix": "disconnect",
+    "body": "DISCONNECT;",
+    "description": "Disconnect from server"
+  },
+  "Respawn": {
+    "prefix": "respawn",
+    "body": "RESPAWN;",
+    "description": "Respawn after death"
+  },
+  "Stop": {
+    "prefix": "stop",
+    "body": "STOP;",
+    "description": "Stop the current macro"
+  },
+  "Break": {
+    "prefix": "break",
+    "body": "BREAK;",
+    "description": "Break out of the current loop"
+  },
+  "Prompt": {
+    "prefix": "prompt",
+    "body": "PROMPT(&${1:variable},\"${2:title}\",\"${3:default}\");",
+    "description": "Show an input dialog and store result"
+  },
+  "GUI": {
+    "prefix": "gui",
+    "body": "GUI(\"${1:guiName}\");",
+    "description": "Open a GUI screen"
+  },
+  "Show GUI": {
+    "prefix": "showgui",
+    "body": "SHOWGUI(\"${1:text file}\");",
+    "description": "Show a custom GUI"
+  },
+  "Popup Message": {
+    "prefix": "popupmessage",
+    "body": "POPUPMESSAGE(\"${1:title}\",\"${2:message}\");",
+    "description": "Show a popup notification"
+  },
+  "Toast": {
+    "prefix": "toast",
+    "body": "TOAST(\"${1:title}\",\"${2:message}\");",
+    "description": "Show a toast notification"
+  },
+  "Title": {
+    "prefix": "title",
+    "body": "TITLE(\"${1:title}\",\"${2:subtitle}\");",
+    "description": "Display title text on screen"
+  },
+  "Play Sound": {
+    "prefix": "playsound",
+    "body": "PLAYSOUND(\"${1:sound}\",${2:volume},${3:pitch});",
+    "description": "Play a sound effect"
+  },
+  "Config": {
+    "prefix": "config",
+    "body": "CONFIG(${1:setting},${2:value});",
+    "description": "Change a Minecraft config setting"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": "IMPORT(\"${1:script.txt}\");",
+    "description": "Import another script file"
+  },
+  "Unimport": {
+    "prefix": "unimport",
+    "body": "UNIMPORT(\"${1:script.txt}\");",
+    "description": "Unload an imported script"
+  },
+  "Exec": {
+    "prefix": "exec",
+    "body": "EXEC(\"${1:script.txt}\");",
+    "description": "Execute another script"
+  },
+  "Run": {
+    "prefix": "run",
+    "body": "RUN(\"${1:script.txt}\");",
+    "description": "Run another script in background"
+  },
+  "Split": {
+    "prefix": "split",
+    "body": "SPLIT(\"${1:delimiter}\",${2:string},${3:array}[]);",
+    "description": "Split a string into an array"
+  },
+  "Join": {
+    "prefix": "join",
+    "body": "JOIN(\"${1:delimiter}\",${2:array}[],&${3:result});",
+    "description": "Join an array into a string"
+  },
+  "Replace": {
+    "prefix": "replace",
+    "body": "REPLACE(&${1:target},\"${2:search}\",\"${3:replace}\");",
+    "description": "Replace text in a string"
+  },
+  "Regex Replace": {
+    "prefix": "regexreplace",
+    "body": "REGEXREPLACE(&${1:target},\"${2:pattern}\",\"${3:replace}\");",
+    "description": "Replace text using regex pattern"
+  },
+  "Match": {
+    "prefix": "match",
+    "body": "MATCH(\"${1:subject}\",\"${2:pattern}\",&${3:matches}[]);",
+    "description": "Find regex matches in a string"
+  },
+  "IndexOf": {
+    "prefix": "indexof",
+    "body": "INDEXOF(#${1:result},\"${2:haystack}\",\"${3:needle}\");",
+    "description": "Find position of substring"
+  },
+  "Lowercase": {
+    "prefix": "lcase",
+    "body": "LCASE(&${1:variable});",
+    "description": "Convert string to lowercase"
+  },
+  "Uppercase": {
+    "prefix": "ucase",
+    "body": "UCASE(&${1:variable});",
+    "description": "Convert string to uppercase"
+  },
+  "Read File": {
+    "prefix": "readfile",
+    "body": "READFILE(\"${1:path}\",&${2:content});",
+    "description": "Read content from a file"
+  },
+  "Write File": {
+    "prefix": "writefile",
+    "body": "WRITEFILE(\"${1:path}\",\"${2:content}\");",
+    "description": "Write content to a file"
+  },
+  "HTTP GET": {
+    "prefix": "httpget",
+    "body": "HTTPGET(\"${1:url}\",&${2:response});",
+    "description": "Make an HTTP GET request"
+  },
+  "HTTP POST": {
+    "prefix": "httppost",
+    "body": "HTTPPOST(\"${1:url}\",\"${2:data}\",&${3:response});",
+    "description": "Make an HTTP POST request"
+  },
+  "Get Clipboard": {
+    "prefix": "getclipboard",
+    "body": "GETCLIPBOARD(&${1:variable});",
+    "description": "Get clipboard content"
+  },
+  "Set Clipboard": {
+    "prefix": "setclipboard",
+    "body": "SETCLIPBOARD(\"${1:text}\");",
+    "description": "Set clipboard content"
+  },
+  "Array Size": {
+    "prefix": "arraysize",
+    "body": "ARRAYSIZE(#${1:size},${2:array}[]);",
+    "description": "Get the size of an array"
+  },
+  "Push": {
+    "prefix": "push",
+    "body": "PUSH(${1:array}[],${2:value});",
+    "description": "Add value to end of array"
+  },
+  "Pop": {
+    "prefix": "pop",
+    "body": "POP(${1:array}[],&${2:value});",
+    "description": "Remove and return last array value"
+  },
+  "Sort": {
+    "prefix": "sort",
+    "body": "SORT(${1:array}[]);",
+    "description": "Sort an array"
+  },
+  "Shuffle": {
+    "prefix": "shuffle",
+    "body": "SHUFFLE(${1:array}[]);",
+    "description": "Shuffle an array randomly"
+  },
+  "Inline If": {
+    "prefix": "iif",
+    "body": "IIF(${1:condition},${2:trueValue},${3:falseValue})",
+    "description": "Inline if expression"
+  },
+  "Calculate": {
+    "prefix": "calc",
+    "body": "CALC(#${1:result},${2:expression});",
+    "description": "Calculate a math expression"
+  },
+  "Notify": {
+    "prefix": "notify",
+    "body": "NOTIFY(\"${1:title}\",\"${2:message}\");",
+    "description": "Show a system notification"
+  },
+  "Baritone": {
+    "prefix": "baritone",
+    "body": "BARITONE(\"${1:command}\");",
+    "description": "Execute a Baritone command"
+  },
+  "Goto": {
+    "prefix": "goto",
+    "body": "GOTO(${1:x},${2:y},${3:z});",
+    "description": "Pathfind to coordinates using Baritone"
+  }
+}

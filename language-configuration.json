@@ -1,0 +1,118 @@
+{
+  "comments": {
+    "lineComment": "//",
+  },
+  "brackets": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "{",
+      "}"
+    ],
+    [
+      "$${",
+      "}$$"
+    ]
+  ],
+  "autoClosingPairs": [
+    {
+      "open": "(",
+      "close": ")"
+    },
+    {
+      "open": "[",
+      "close": "]"
+    },
+    {
+      "open": "{",
+      "close": "}"
+    },
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": [
+        "string"
+      ]
+    },
+    {
+      "open": "%",
+      "close": "%"
+    },
+    {
+      "open": "$${",
+      "close": "}$$"
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "(",
+      ")"
+    ],
+    [
+      "[",
+      "]"
+    ],
+    [
+      "{",
+      "}"
+    ],
+    [
+      "\"",
+      "\""
+    ],
+    [
+      "%",
+      "%"
+    ],
+    [
+      "$${",
+      "}$$"
+    ]
+  ],
+  "onEnterRules": [
+    {
+      "beforeText": "\\$\\$\\{\\s*$",
+      "afterText": "^\\s*\\}\\$\\$$",
+      "action": {
+        "indent": "indentOutdent",
+        "appendText": "\t"
+      }
+    },
+    {
+      "beforeText": "\\$\\$\\{\\s*$",
+      "action": {
+        "indent": "indent",
+        "appendText": "\t"
+      }
+    },
+    {
+      "beforeText": "(?i)^\\s*(IF|IFNOT|IFBEGINSWITH|IFCONTAINS|IFENDSWITH|IFMATCHES|IFENCHANTED|IFININV|IFINVISFULL|IFFILEEXISTS|IFCANHARVESTBLOCK|ELSEIF|ELSEIFNOT|ELSE|FOR|FOREACH|DO|UNSAFE|FUNCTION|SWITCH|CASE|DEFAULT)\\b.*$",
+      "action": {
+        "indent": "indent"
+      }
+    },
+    {
+      "beforeText": "(?i)^\\s*(ENDIF|NEXT|LOOP|WHILE|UNTIL|ENDUNSAFE|ENDFUNCTION|ENDSWITCH)\\s*;?\\s*$",
+      "action": {
+        "indent": "outdent"
+      }
+    }
+  ],
+  "folding": {
+    "markers": {
+      "start": "(?i)^\\s*(IF|IFNOT|IFBEGINSWITH|IFCONTAINS|IFENDSWITH|IFMATCHES|IFENCHANTED|IFININV|IFINVISFULL|IFFILEEXISTS|IFCANHARVESTBLOCK|FOR|FOREACH|DO|UNSAFE|FUNCTION|SWITCH|\\$\\$\\{)",
+      "end": "(?i)^\\s*(ENDIF|NEXT|LOOP|WHILE|UNTIL|ENDUNSAFE|ENDFUNCTION|ENDSWITCH|\\}\\$\\$)"
+    }
+  },
+  "indentationRules": {
+    "increaseIndentPattern": "(?i)^\\s*((IF|IFNOT|IFBEGINSWITH|IFCONTAINS|IFENDSWITH|IFMATCHES|IFENCHANTED|IFININV|IFINVISFULL|IFFILEEXISTS|IFCANHARVESTBLOCK|ELSEIF|ELSEIFNOT|ELSE|FOR|FOREACH|DO|UNSAFE|FUNCTION|SWITCH|CASE|DEFAULT)\\b.*|.*\\$\\$\\{\\s*)$",
+    "decreaseIndentPattern": "(?i)^\\s*(ENDIF|NEXT|LOOP|WHILE|UNTIL|ENDUNSAFE|ENDFUNCTION|ENDSWITCH|ELSE|ELSEIF|ELSEIFNOT|CASE|DEFAULT|\\}\\$\\$)\\s*;?\\s*$"
+  },
+  "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\@\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)"
+}
